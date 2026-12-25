@@ -85,7 +85,7 @@ export function EquityChart({ points }: { points: EquityPoint[] }) {
                 y2={y}
                 stroke="#243041"
               />
-              <text x={8} y={y + 4} fill="#8aa0b8" fontSize="10">
+              <text x={8} y={y + 4} fill="#8aa0b8" fontSize="12">
                 {num(value, 2)}
               </text>
             </g>
@@ -163,7 +163,7 @@ export function DrawdownChart({ points }: { points: EquityPoint[] }) {
           return (
             <g key={t}>
               <line x1={pad.l} x2={width - pad.r} y1={yy} y2={yy} stroke="#243041" />
-              <text x={8} y={yy + 4} fill="#8aa0b8" fontSize="10">
+              <text x={8} y={yy + 4} fill="#8aa0b8" fontSize="12">
                 {value === 0 ? "0.0%" : `-${(value * 100).toFixed(1)}%`}
               </text>
             </g>
@@ -232,6 +232,9 @@ export function MonthlyHeatmap({
           ))}
         </tbody>
       </table>
+      <p className="mt-2 font-mono text-[10px] text-[#8aa0b8] sm:hidden">
+        Swipe sideways to see every month.
+      </p>
     </div>
   );
 }
@@ -288,6 +291,9 @@ export function SweepHeatmap({ sweep }: { sweep: SweepResult }) {
           ))}
         </tbody>
       </table>
+      <p className="mt-2 font-mono text-[10px] text-[#8aa0b8] sm:hidden">
+        Swipe sideways to see every parameter.
+      </p>
     </div>
   );
 }

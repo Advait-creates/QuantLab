@@ -4,8 +4,19 @@ export function pct(value: number, digits = 1): string {
 }
 
 export function num(value: number, digits = 2): string {
+  if (value === Number.POSITIVE_INFINITY) return "∞";
   if (!Number.isFinite(value)) return "—";
   return value.toFixed(digits);
+}
+
+export function money(value: number, digits = 2): string {
+  if (!Number.isFinite(value)) return "—";
+  return value.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 export function compact(value: number): string {

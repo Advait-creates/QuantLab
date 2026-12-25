@@ -23,6 +23,6 @@ describe("round-trip trade stats", () => {
     ]);
     expect(stats.closedTrades).toBe(1);
     expect(stats.winRate).toBe(1);
-    expect(stats.profitFactor).toBe(99);
+    expect(stats.profitFactor).toBe(Number.POSITIVE_INFINITY);
   });
 });

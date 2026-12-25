@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { parseOhlcvCsv } from "@/lib/csv";
-import { pct, num } from "@/lib/format";
+import { money, pct, num } from "@/lib/format";
 import { runBacktest, runSweep } from "@/lib/run";
 import {
   DEFAULT_EXECUTION,
@@ -93,7 +93,8 @@ function MetricsTable({
       return "—";
     }
     if (key === "maxDrawdownDuration" || key === "closedTrades") return num(value, 0);
-    if (key === "totalFriction") return num(value, 0);
+    if (key === "totalFriction") return money(value, 0);
+    if (key === "profitFactor") return num(value, 2);
     return kind === "pct" ? pct(value) : num(value, 2);
   };
 
@@ -183,10 +184,10 @@ function TradeLog({ trades }: { trades: Trade[] }) {
                   {trade.side}
                 </td>
                 <td className="border-b border-line/60 px-2 py-1">{num(trade.shares, 2)}</td>
-                <td className="border-b border-line/60 px-2 py-1">{num(trade.price, 2)}</td>
-                <td className="border-b border-line/60 px-2 py-1">{num(trade.notional, 0)}</td>
-                <td className="border-b border-line/60 px-2 py-1">{num(trade.slippage, 2)}</td>
-                <td className="border-b border-line/60 px-2 py-1">{num(trade.commission, 2)}</td>
+                <td className="border-b border-line/60 px-2 py-1">{money(trade.price)}</td>
+                <td className="border-b border-line/60 px-2 py-1">{money(trade.notional, 0)}</td>
+                <td className="border-b border-line/60 px-2 py-1">{money(trade.slippage)}</td>
+                <td className="border-b border-line/60 px-2 py-1">{money(trade.commission)}</td>
                 <td className="border-b border-line/60 px-2 py-1">{trade.reason}</td>
               </tr>
             ))}

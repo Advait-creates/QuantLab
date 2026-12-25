@@ -128,7 +128,8 @@ export function tradeStats(trades: Trade[]): {
   const grossLoss = Math.abs(losses.reduce((a, b) => a + b, 0));
   return {
     winRate: wins.length / pnls.length,
-    profitFactor: grossLoss === 0 ? (grossProfit > 0 ? 99 : 0) : grossProfit / grossLoss,
+    profitFactor:
+      grossLoss === 0 ? (grossProfit > 0 ? Number.POSITIVE_INFINITY : 0) : grossProfit / grossLoss,
     closedTrades: pnls.length,
   };
 }
@@ -251,7 +252,8 @@ export function tradeStatsClosingInWindow(
   const grossLoss = Math.abs(losses.reduce((a, b) => a + b, 0));
   return {
     winRate: wins.length / pnls.length,
-    profitFactor: grossLoss === 0 ? (grossProfit > 0 ? 99 : 0) : grossProfit / grossLoss,
+    profitFactor:
+      grossLoss === 0 ? (grossProfit > 0 ? Number.POSITIVE_INFINITY : 0) : grossProfit / grossLoss,
     closedTrades: pnls.length,
   };
 }
